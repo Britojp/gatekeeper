@@ -1,0 +1,35 @@
+{
+  "enabledPlugins": {
+    "agent-skills@addy-agent-skills": true,
+    "postgres-best-practices@supabase-agent-skills": true,
+    "database-design@claude-code-workflows": true,
+    "pr-review-toolkit@claude-plugins-official": true,
+    "qa-skills@neonwatty-qa": true
+  },
+  "extraKnownMarketplaces": {
+    "addy-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/agent-skills"
+      }
+    },
+    "supabase-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "supabase/agent-skills"
+      }
+    },
+    "claude-code-workflows": {
+      "source": {
+        "source": "github",
+        "repo": "wshobson/agents"
+      }
+    },
+    "neonwatty-qa": {
+      "source": {
+        "source": "github",
+        "repo": "neonwatty/qa-skills"
+      }
+    }
+  }
+}

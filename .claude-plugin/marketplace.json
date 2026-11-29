@@ -1,0 +1,6 @@
+{
+  "name": "britojp",
+  "owner": { "name": "britojp" },
+  "description": "Plugins de britojp.",
+  "plugins": [{ "name": "gatekeeper", "source": "./", "description": "Pipeline de desenvolvimento com portões e TDD." }]
+}
