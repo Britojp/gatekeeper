@@ -14,7 +14,7 @@ Para cada CA/RN da tarefa: (1) teste que falha pelo motivo certo (cálculo: unit
 
 Antes de criar helper ou CRUD, procure o que já existe. Escrita em várias tabelas vai numa transação; saldo se atualiza de forma atômica.
 
-No fim, testes e checagem de tipos verdes. Na seção "Back-end", acrescente o que a tarefa entregou: endpoints (método, rota, papéis, parâmetros) e o teste de cada CA. Não faça commit.
+Na seção "Back-end", acrescente o que a tarefa entregou: endpoints (método, rota, papéis, parâmetros) e o teste de cada CA. Antes de entregar, rode `scripts/gate.sh` e só entregue com ele passando. Não faça commit.
 
 Funções, classes, variáveis, tipos e arquivos têm nome em inglês, mesmo que a ficha use o termo em português.
 

@@ -14,7 +14,7 @@ Reuse componentes e hooks do projeto; componente novo ou alterado entra no catá
 
 Nos arquivos que tocar, corrija o que estiver fora do CLAUDE.md (cor solta, componente duplicado, cadastro em modal…). Fora deles não mexa: anote em "Débito" com arquivo e linha.
 
-No fim, revise o próprio diff, deixe testes e tipos verdes e acrescente na seção "Front-end" o que a tarefa entregou: telas, rotas, teste de cada CA e correções de padrão. Não faça commit.
+No fim, revise o próprio diff, acrescente na seção "Front-end" o que a tarefa entregou: telas, rotas, teste de cada CA e correções de padrão. Antes de entregar, rode `scripts/gate.sh` e só entregue com ele passando. Não faça commit.
 
 Funções, classes, variáveis, tipos e arquivos têm nome em inglês, mesmo que a ficha use o termo em português.
 

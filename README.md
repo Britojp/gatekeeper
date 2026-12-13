@@ -66,6 +66,10 @@ flowchart TD
 ### Modelos
 Quem pensa usa modelo pesado; quem executa recebe a tarefa mastigada e usa o mais leve que dá conta. O tech lead quebra o back-end e o front-end em tarefas (arquivos, teste primeiro, passos, nomes decididos) e dá a cada uma uma dificuldade: **baixa → haiku**, **média → sonnet**, **alta → opus**. Ele passa o modelo ao chamar o dev e tenta quebrar até quase tudo ser baixa ou média. Dois REFAZER na mesma tarefa sobem um nível, depois de conferir se o que falta não é a própria tarefa. Critérios em `skills/pipeline/SKILL.md`, seção "Tarefas e modelos".
 
+### Portões objetivos
+- **`scripts/gate.sh`** (gerado pelo `iniciar` no projeto, a partir de `skills/iniciar/references/gate.sh`): roda testes, tipos e migrations pendentes e procura `skip`/`only`, `any` e `ts-ignore` nos arquivos tocados. Saída 0 ou nada passa. O dev roda antes de entregar; o tech lead, depois de cada tarefa; o QA, no início.
+- **Prova do teste:** o tech lead quebra a implementação no ponto do CA e confirma que o teste fica vermelho. Obrigatória em tarefa média, alta, e em dinheiro ou autorização; nas baixas, uma a cada três. Teste que não morde → REFAZER.
+
 ### Regras de condução
 - 2a e 2b rodam em paralelo. As tarefas saem depois do banco validado e da tela aprovada; o back-end começa depois delas; o front-end, depois da tela aprovada e do back-end.
 - Mudança pequena pode pular etapas, com o motivo dito. TDD e QA nunca.
@@ -117,7 +121,7 @@ gatekeeper/
     ├── pipeline/SKILL.md    # o tech lead
     ├── iniciar/             # preparo do projeto
     │   ├── SKILL.md
-    │   └── references/      # regras.md, settings.json
+    │   └── references/      # regras.md, settings.json, gate.sh
     └── frontend-design-ui-ux/   # cópia de terceiro, usada pelo designer
 ```
 

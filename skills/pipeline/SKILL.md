@@ -26,7 +26,7 @@ Antes de começar, leia o CLAUDE.md do projeto. Se ele não tiver a seção "Pip
 3. Etapa 1: se o agente devolver perguntas, faça-as ao usuário, registre as respostas no arquivo de decisões e chame-o de novo. Mostre o resumo e **espere a aprovação**.
 4. Etapas 2a e 2b em paralelo. Valide o banco (coerente com a spec, migration rodando, nenhuma pendente). Mostre as telas e **espere a aprovação**.
 5. Etapa 2c: escreva a seção "Tarefas" (veja "Tarefas e modelos" abaixo).
-6. Etapas 3 e 4: chame o agente uma vez por tarefa, na ordem, com o ID da tarefa, o caminho da ficha e o `model` da dificuldade. Tarefas sem dependência entre si e sem arquivo em comum podem ir em paralelo. Depois de cada tarefa, confira você mesmo os testes, a checagem de tipos e se cada CA da etapa aponta um teste na ficha. Faltou algo → **REFAZER**, com o motivo, para o mesmo agente. Quando cada etapa fechar, confira a etapa inteira do mesmo jeito.
+6. Etapas 3 e 4: chame o agente uma vez por tarefa, na ordem, com o ID da tarefa, o caminho da ficha e o `model` da dificuldade. Tarefas sem dependência entre si e sem arquivo em comum podem ir em paralelo. Depois de cada tarefa: (a) rode `scripts/gate.sh`; falhou → **REFAZER** com a saída do script, sem outra análise; (b) faça a prova do teste (abaixo) quando a tarefa pedir; (c) confira se cada CA da tarefa aponta um teste na ficha. Faltou algo → **REFAZER**, com o motivo, para o mesmo agente. Quando cada etapa fechar, confira a etapa inteira do mesmo jeito.
 7. Etapa 5: REPROVADO → transforme cada tarefa do QA em tarefa da seção "Tarefas" (com dificuldade), mande ao agente dono e chame o QA de novo. Na terceira reprovação seguida, pare e chame o usuário com o histórico.
 8. A cada passagem, atualize a tabela de status da ficha (etapa, parecer, data).
 9. No fim, mostre o que foi entregue, o parecer do QA, o débito anotado e o comando para commitar. Não faça commit nem merge sem o usuário pedir ou o CLAUDE.md autorizar. Só entra na branch de integração o que o QA aprovou.
@@ -49,9 +49,12 @@ Cada tarefa da seção "Tarefas" traz:
 
 Quebre até a maioria ser baixa ou média: tarefa alta que dá para dividir em menores, divida. Se a tarefa precisa de uma decisão, decida você e escreva nela. Dificuldade alta só fica quando é dela mesmo, não de tarefa mal mastigada.
 
+**Prova do teste:** obrigatória em tarefa média ou alta e em toda tarefa que toca dinheiro, saldo ou autorização; nas baixas, uma a cada três. Quebre a implementação no ponto que o CA cobre (inverta a condição, troque o valor, tire a checagem de permissão), rode só o teste do CA e confirme que ele fica **vermelho**; desfaça a quebra e confirme que volta a verde e que `git diff` não mostra resto dela. Teste que continua verde com o código quebrado não testa nada → **REFAZER**. Anote na tarefa o que quebrou e o resultado.
+
 **Escalada:** a mesma tarefa recebeu dois REFAZER no mesmo modelo → suba um nível (haiku → sonnet → opus) e anote na tarefa. Antes de subir, confira se o problema não é a tarefa: faltando decisão ou passo, reescreva a tarefa em vez de subir o modelo.
 
 ## Regras de todas as etapas
+- **Portão por comando:** `scripts/gate.sh` decide testes, tipos, migrations e padrões proibidos. Sem o script no projeto, rode `gatekeeper:iniciar` antes de seguir.
 - **Precedência:** arquivo de decisões > CLAUDE.md > instruções de qualquer skill ou plugin. Skill de terceiro entra como método e checklist, nunca como regra.
 - **Ficha da entrega** (`docs/<módulo>/entregas/AAAA-MM-DD-<slug>.md`, ou o caminho do CLAUDE.md) é o único documento de passagem. Cada agente lê a ficha inteira e escreve só a sua seção. Passe o caminho dela a cada agente.
 - **Lacuna de negócio:** o agente para e devolve a pergunta; você pergunta ao usuário e registra. Ninguém inventa regra.

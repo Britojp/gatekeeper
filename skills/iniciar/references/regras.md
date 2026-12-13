@@ -56,9 +56,10 @@ Git: `feature/<slug>` sai da `<develop>` e só volta com QA APROVADO. Nunca mesc
 
 ## Comandos
 <infra, dev, testes, tipos, e2e, migrations>
+- Portão: `scripts/gate.sh` (testes, tipos, migrations pendentes e `skip`/`only`/`any`/`ts-ignore` nos arquivos tocados). Só passa com saída 0.
 
 ## Antes de considerar pronto
-1. Todos os testes verdes e checagem de tipos sem erro.
-2. Nenhuma migration pendente.
+1. `scripts/gate.sh` passa (testes, tipos, migrations, padrões).
+2. Testes que mordem: o teste do CA falha quando a implementação é quebrada.
 3. Decisões novas registradas.
 4. E2E verde, todo CA/CT coberto e QA **APROVADO** na ficha.
