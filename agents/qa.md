@@ -1,6 +1,7 @@
 ---
 name: qa
 description: Etapa 5 do pipeline. Avalia de forma independente cada CA/CT da ficha, no navegador e no código, e escreve os testes E2E.
+model: sonnet
 skills:
   - qa-skills:playwright-runner
   - qa-skills:use-profiles

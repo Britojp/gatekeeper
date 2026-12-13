@@ -37,11 +37,12 @@ flowchart TD
     G2 -->|ajustes| D
     B --> G3{Tech lead}
     G3 -->|REFAZER| B
-    G3 --> BE[3. dev-backend]
+    G3 --> T[2c. tarefas com dificuldade]
+    G2 --> T
+    T --> BE[3. dev-backend]
     BE --> G4{Tech lead}
     G4 -->|REFAZER| BE
     G4 --> FE[4. dev-frontend]
-    G2 --> FE
     FE --> G5{Tech lead}
     G5 -->|REFAZER| FE
     G5 --> QA[5. qa]
@@ -52,17 +53,21 @@ flowchart TD
 ```
 
 ### Etapas
-| # | Agente | Skills pré-carregadas | Lê | Entrega | Portão |
-|---|---|---|---|---|---|
-| 1 | `especificador` | `agent-skills:spec-driven-development` | decisões, defeitos, docs do módulo, sistema antigo | RF/RN/CA/CT + ficha | Usuário |
-| 2a | `designer` | `gatekeeper:frontend-design-ui-ux` | ficha, catálogo de componentes, telas parecidas | Seção "Telas" (sem código) | Usuário |
-| 2b | `dba` | `postgres-best-practices`, `database-design:postgresql-table-design` | ficha, entidades | Seção "Modelo de dados", entidades, migrations | Tech lead |
-| 3 | `dev-backend` | `test-driven-development`, `incremental-implementation` | ficha inteira | Serviços e endpoints com TDD | Tech lead |
-| 4 | `dev-frontend` | `frontend-ui-engineering`, `code-review-and-quality` | seções "Telas" e "Back-end" | Telas com TDD | Tech lead |
-| 5 | `qa` | `qa-skills:playwright-runner`, `qa-skills:use-profiles` | CA/CT da ficha, app rodando, diff | Relatório por CA/CT e testes E2E | Usuário |
+| # | Agente | Modelo | Skills pré-carregadas | Lê | Entrega | Portão |
+|---|---|---|---|---|---|---|
+| 1 | `especificador` | opus | `agent-skills:spec-driven-development` | decisões, defeitos, docs do módulo, sistema antigo | RF/RN/CA/CT + ficha | Usuário |
+| 2a | `designer` | opus | `gatekeeper:frontend-design-ui-ux` | ficha, catálogo de componentes, telas parecidas | Seção "Telas" (sem código) | Usuário |
+| 2b | `dba` | opus | `postgres-best-practices`, `database-design:postgresql-table-design` | ficha, entidades | Seção "Modelo de dados", entidades, migrations | Tech lead |
+| 2c | tech lead | opus | — | ficha inteira, código existente | Seção "Tarefas" com dificuldade | Tech lead |
+| 3 | `dev-backend` | da tarefa | `test-driven-development`, `incremental-implementation` | ficha inteira | Serviços e endpoints com TDD | Tech lead |
+| 4 | `dev-frontend` | da tarefa | `frontend-ui-engineering`, `code-review-and-quality` | seções "Telas" e "Back-end" | Telas com TDD | Tech lead |
+| 5 | `qa` | sonnet | `qa-skills:playwright-runner`, `qa-skills:use-profiles` | CA/CT da ficha, app rodando, diff | Relatório por CA/CT e testes E2E | Usuário |
+
+### Modelos
+Quem pensa usa modelo pesado; quem executa recebe a tarefa mastigada e usa o mais leve que dá conta. O tech lead quebra o back-end e o front-end em tarefas (arquivos, teste primeiro, passos, nomes decididos) e dá a cada uma uma dificuldade: **baixa → haiku**, **média → sonnet**, **alta → opus**. Ele passa o modelo ao chamar o dev e tenta quebrar até quase tudo ser baixa ou média. Dois REFAZER na mesma tarefa sobem um nível, depois de conferir se o que falta não é a própria tarefa. Critérios em `skills/pipeline/SKILL.md`, seção "Tarefas e modelos".
 
 ### Regras de condução
-- 2a e 2b rodam em paralelo. O back-end começa depois do banco; o front-end, depois da tela aprovada e do back-end.
+- 2a e 2b rodam em paralelo. As tarefas saem depois do banco validado e da tela aprovada; o back-end começa depois delas; o front-end, depois da tela aprovada e do back-end.
 - Mudança pequena pode pular etapas, com o motivo dito. TDD e QA nunca.
 - Três reprovações seguidas no QA: o pipeline para e chama o usuário.
 - Lacuna de negócio: o agente para e devolve a pergunta. A resposta vai para o arquivo de decisões.
@@ -80,6 +85,7 @@ flowchart TD
 | Objetivo, Fora do escopo, IDs cobertos | especificador |
 | Telas | designer |
 | Modelo de dados | dba |
+| Tarefas | tech lead |
 | Back-end | dev-backend |
 | Front-end | dev-frontend |
 | QA | qa |
@@ -131,7 +137,8 @@ Opcional: ponytail (o mínimo que cumpre a spec).
 ## Como evoluir
 | Mudar | Arquivo |
 |---|---|
-| Ordem, portões, condução | `skills/pipeline/SKILL.md` |
+| Ordem, portões, condução, critérios de dificuldade | `skills/pipeline/SKILL.md` |
+| Modelo fixo de um papel | `model:` em `agents/<papel>.md` |
 | Comportamento de um papel | `agents/<papel>.md` |
 | Padrão de código | `skills/iniciar/references/regras.md` (e o agente que cobra) |
 

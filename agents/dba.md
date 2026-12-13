@@ -1,6 +1,7 @@
 ---
 name: dba
 description: Etapa 2b do pipeline. Modela o banco da funcionalidade e escreve entidades e migrations.
+model: opus
 skills:
   - postgres-best-practices:supabase-postgres-best-practices
   - database-design:postgresql-table-design

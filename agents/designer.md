@@ -1,6 +1,7 @@
 ---
 name: designer
 description: Etapa 2a do pipeline. Especifica as telas dentro do design system existente, sem escrever código.
+model: opus
 skills:
   - gatekeeper:frontend-design-ui-ux
 ---
